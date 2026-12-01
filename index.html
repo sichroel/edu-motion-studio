@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+<title>EDU MOTION STUDIO</title>
+
+<style>
+:root {
+  --bg:#090d16;
+  --panel:#111827;
+  --panel2:#172235;
+  --border:#263348;
+  --text:#f1f5f9;
+  --muted:#8b9bb2;
+  --green:#20d69a;
+  --blue:#5289ff;
+  --red:#ff647c;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+}
+
+button,input,textarea,select {font:inherit}
+
+button {cursor:pointer}
+
+.app {
+  max-width:1150px;
+  margin:auto;
+  padding:20px;
+}
+
+/* HEADER */
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0 25px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:25px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:linear-gradient(135deg,#20d69a,#148dba);
+  color:#06140f;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.brand h1 {
+  font-size:16px;
+  margin:0;
+  letter-spacing:1px;
+}
+
+.brand small {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+.status {
+  color:var(--green);
+  font-size:11px;
+  background:#103629;
+  padding:8px 11px;
+  border-radius:20px;
+}
+
+/* INTRO */
+
+.welcome {
+  margin:28px 0;
+}
+
+.welcome h2 {
+  font-size:27px;
+  margin:0 0 8px;
+}
+
+.welcome p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+
+/* STATS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:25px;
+}
+
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:14px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.stat strong {
+  display:block;
+  font-size:24px;
+  margin-top:10px;
+}
+
+/* MAIN GRID */
+
+.main-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+}
+
+.card-title {
+  font-size:16px;
+  font-weight:bold;
+  margin:0 0 5px;
+}
+
+.card-desc {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin:0 0 22px;
+}
+
+/* FORM */
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+
+.field {margin-bottom:20px}
+
+textarea,select,input {
+  width:100%;
+  border:1px solid var(--border);
+  background:#0b1220;
+  color:var(--text);
+  border-radius:10px;
+  padding:13px;
+  outline:none;
+}
+
+textarea {
+  min-height:110px;
+  resize:vertical;
+  line-height:1.5;
+}
+
+textarea:focus,select:focus,input:focus {
+  border-color:var(--green);
+}
+
+textarea::placeholder {
+  color:#617087;
+}
+
+.hint {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.options {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+.option {
+  border:1px solid var(--border);
+  background:#0b1220;
+  padding:12px 5px;
+  text-align:center;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.option.active {
+  color:var(--green);
+  border-color:var(--green);
+  background:#103629;
+}
+
+.primary {
+  width:100%;
+  border:0;
+  border-radius:11px;
+  padding:15px;
+  color:#06140f;
+  background:linear-gradient(100deg,#20d69a,#19bfae);
+  font-weight:bold;
+  font-size:14px;
+  margin-top:5px;
+}
+
+.primary:active {transform:scale(.98)}
+
+.primary:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.notice {
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+  line-height:1.5;
+  margin-top:12px;
+}
+
+/* SETTINGS */
+
+.setting {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  padding:15px 0;
+  gap:10px;
+}
+
+.setting:last-child {border:0}
+
+.setting div strong {
+  display:block;
+  font-size:12px;
+}
+
+.setting div small {
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.value {
+  color:var(--green);
+  font-size:12px;
+  white-space:nowrap;
+}
+
+/* PROJECTS */
+
+.projects-section {margin-top:25px}
+
+.project-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.project-head h3 {font-size:16px}
+
+.project-count {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.project-list {
+  display:grid;
+  gap:10px;
+}
+
+.project {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.project-icon {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:#1b3041;
+  font-size:20px;
+}
+
+.project-info {
+  min-width:0;
+  flex:1;
+}
+
+.project-info strong {
+  display:block;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.project-info small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:6px;
+}
+
+.project-status {
+  display:inline-block;
+  color:#f6c96c;
+  background:#3a3020;
+  border-radius:20px;
+  padding:5px 8px;
+  font-size:9px;
+  margin-top:7px;
+}
+
+.delete {
+  border:0;
+  background:transparent;
+  color:var(--red);
+  padding:8px;
+  font-size:17px;
+}
+
+.empty {
+  padding:35px 15px;
+  border:1px dashed var(--border);
+  border-radius:13px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* FOOTER */
+
+footer {
+  text-align:center;
+  padding:35px 10px 15px;
+  color:#607087;
+  font-size:10px;
+  line-height:1.8;
+}
+
+/* TOAST */
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,100px);
+  background:#173b30;
+  color:var(--green);
+  padding:13px 20px;
+  border-radius:10px;
+  font-size:12px;
+  transition:.3s;
+  z-index:10;
+  width:max-content;
+  max-width:90%;
+}
+
+.toast.show {transform:translate(-50%,0)}
+
+@media(max-width:700px) {
+  .app {padding:15px}
+  .main-grid {grid-template-columns:1fr}
+  .welcome h2 {font-size:23px}
+  .stat {padding:13px}
+  .stat strong {font-size:21px}
+  .card {padding:16px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">E</div>
+    <div>
+      <h1>EDU MOTION</h1>
+      <small>VIDEO PRODUCTION STUDIO</small>
+    </div>
+  </div>
+  <div class="status">● STUDIO ONLINE</div>
+</header>
+
+<section class="welcome">
+  <h2>Selamat datang di Studio.</h2>
+  <p>
+    Ubah ide dan pengetahuan menjadi video edukasi
+    yang menarik. Mulai proyek pertamamu sekarang.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <span>Total Proyek</span>
+    <strong id="totalProjects">0</strong>
+  </div>
+  <div class="stat">
+    <span>Durasi Target</span>
+    <strong>1–3 Min</strong>
+  </div>
+  <div class="stat">
+    <span>Format Video</span>
+    <strong>9:16</strong>
+  </div>
+</section>
+
+<div class="main-grid">
+
+  <!-- CREATE PROJECT -->
+
+  <section class="card">
+
+    <h3 class="card-title">＋ Buat Video Baru</h3>
+    <p class="card-desc">
+      Masukkan topik yang ingin kamu jadikan video edukasi.
+    </p>
+
+    <form id="videoForm">
+
+      <div class="field">
+        <label for="topic">TOPIK VIDEO</label>
+        <textarea
+          id="topic"
+          maxlength="300"
+          placeholder="Contoh: Bagaimana cara hujan terbentuk dan mengapa air bisa berada di awan?"
+          required
+        ></textarea>
+        <div class="hint">Jelaskan topik dengan kalimat yang jelas.</div>
+      </div>
+
+      <div class="field">
+        <label>DURASI VIDEO</label>
+        <div class="options" id="durationOptions">
+          <button type="button" class="option" data-value="1">1 Menit</button>
+          <button type="button" class="option active" data-value="2">2 Menit</button>
+          <button type="button" class="option" data-value="3">3 Menit</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>GAYA VISUAL</label>
+        <select id="visualStyle">
+          <option value="auto">Otomatis sesuai topik</option>
+          <option value="motion">2D Motion Graphic</option>
+          <option value="hybrid">Hybrid 2D + 3D</option>
+          <option value="infographic">Infographic</option>
+          <option value="cinematic">Cinematic Explainer</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>BAHASA NARASI</label>
+        <select id="language">
+          <option value="id-ID">Indonesia</option>
+        </select>
+      </div>
+
+      <button type="submit" class="primary" id="createBtn">
+        ▶ &nbsp; BUAT PROYEK VIDEO
+      </button>
+
+      <p class="notice">
+        Proyek akan disimpan di browser.
+        Mesin produksi video akan diintegrasikan pada tahap berikutnya.
+      </p>
+
+    </form>
+
+  </section>
+
+  <!-- SETTINGS -->
+
+  <section class="card">
+
+    <h3 class="card-title">Pengaturan Produksi</h3>
+    <p class="card-desc">
+      Konfigurasi standar video TikTok.
+    </p>
+
+    <div class="setting">
+      <div>
+        <strong>Resolusi</strong>
+        <small>Kualitas video</small>
+      </div>
+      <span class="value">1080 × 1920</span>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>Aspect Ratio</strong>
+        <small>Format vertikal</small>
+      </div>
+      <span class="value">9:16</span>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>Frame Rate</strong>
+        <small>Frame per second</small>
+      </div>
+      <span class="value">60 FPS</span>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>Audio</strong>
+        <small>Suara narator</small>
+      </div>
+      <span class="value">Indonesia TTS</span>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>Visual Engine</strong>
+        <small>Rendering grafis</small>
+      </div>
+      <span class="value">Code Based</span>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>Output</strong>
+        <small>Format video akhir</small>
+      </div>
+      <span class="value">MP4</span>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- PROJECT HISTORY -->
+
+<section class="projects-section">
+
+  <div class="project-head">
+    <h3>Proyek Saya</h3>
+    <span class="project-count" id="projectCount">0 proyek</span>
+  </div>
+
+  <div class="project-list" id="projectList"></div>
+
+</section>
+
+<footer>
+  EDU MOTION STUDIO · PERSONAL VIDEO PRODUCTION<br>
+  Built with HTML, CSS & JavaScript
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* =================================
+   EDU MOTION STUDIO
+   PROJECT MANAGEMENT ENGINE
+================================= */
+
+const STORAGE_KEY = "edu_motion_projects_v1";
+
+let selectedDuration = 2;
+let projects = [];
+
+/* SAFE LOCAL STORAGE */
+
+function loadProjects() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const parsed = saved ? JSON.parse(saved) : [];
+
+    if (!Array.isArray(parsed)) {
+      throw new Error("Data proyek tidak valid");
+    }
+
+    projects = parsed;
+  } catch(error) {
+    projects = [];
+    showToast("Penyimpanan bermasalah. Data tidak dapat dibaca.");
+  }
+
+  renderProjects();
+}
+
+function saveProjects() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    return true;
+  } catch(error) {
+    showToast("Penyimpanan penuh atau tidak tersedia.");
+    return false;
+  }
+}
+
+/* DURATION SELECTOR */
+
+document.querySelectorAll(".option").forEach(button => {
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".option").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    selectedDuration = Number(button.dataset.value);
+  });
+});
+
+/* CREATE PROJECT */
+
+document.getElementById("videoForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const topic = document.getElementById("topic").value.trim();
+  const style = document.getElementById("visualStyle").value;
+  const language = document.getElementById("language").value;
+
+  if (!topic) {
+    showToast("Masukkan topik video terlebih dahulu.");
+    return;
+  }
+
+  if (topic.length < 5) {
+    showToast("Topik terlalu pendek.");
+    return;
+  }
+
+  const project = {
+    id: Date.now().toString(),
+    topic: topic,
+    duration: selectedDuration,
+    style: style,
+    language: language,
+    resolution: "1080x1920",
+    fps: 60,
+    status: "Menunggu mesin produksi",
+    createdAt: new Date().toISOString()
+  };
+
+  projects.unshift(project);
+
+  if (!saveProjects()) {
+    projects.shift();
+    return;
+  }
+
+  document.getElementById("topic").value = "";
+
+  renderProjects();
+
+  showToast("Proyek berhasil dibuat!");
+
+});
+
+/* RENDER PROJECTS */
+
+function renderProjects() {
+
+  const list = document.getElementById("projectList");
+
+  document.getElementById("totalProjects").textContent =
+    projects.length;
+
+  document.getElementById("projectCount").textContent =
+    projects.length + " proyek";
+
+  if (projects.length === 0) {
+
+    list.innerHTML = `
+      <div class="empty">
+        <div style="font-size:30px;margin-bottom:10px">🎬</div>
+        Belum ada proyek video.<br>
+        Buat proyek pertamamu melalui formulir di atas.
+      </div>
+    `;
+
+    return;
+  }
+
+  list.innerHTML = projects.map(project => {
+
+    const date = new Date(project.createdAt);
+
+    const formattedDate = isNaN(date.getTime())
+      ? "Tanggal tidak tersedia"
+      : date.toLocaleDateString("id-ID", {
+          day:"numeric",
+          month:"short",
+          year:"numeric"
+        });
+
+    const safeTopic = escapeHTML(project.topic);
+
+    return `
+      <div class="project">
+
+        <div class="project-icon">🎬</div>
+
+        <div class="project-info">
+
+          <strong>${safeTopic}</strong>
+
+          <small>
+            ${formattedDate} ·
+            ${project.duration} menit ·
+            ${project.fps} FPS
+          </small>
+
+          <span class="project-status">
+            ${escapeHTML(project.status)}
+          </span>
+
+        </div>
+
+        <button
+          class="delete"
+          data-id="${escapeHTML(project.id)}"
+          aria-label="Hapus proyek"
+          title="Hapus proyek"
+        >✕</button>
+
+      </div>
+    `;
+
+  }).join("");
+
+  list.querySelectorAll(".delete").forEach(button => {
+    button.addEventListener("click", () => {
+      deleteProject(button.dataset.id);
+    });
+  });
+
+}
+
+/* PREVENT HTML INJECTION */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* DELETE PROJECT */
+
+function deleteProject(id) {
+
+  const confirmed = confirm(
+    "Apakah kamu yakin ingin menghapus proyek ini?"
+  );
+
+  if (!confirmed) return;
+
+  const oldProjects = [...projects];
+
+  projects = projects.filter(project => project.id !== id);
+
+  if (!saveProjects()) {
+    projects = oldProjects;
+    renderProjects();
+    return;
+  }
+
+  renderProjects();
+
+  showToast("Proyek berhasil dihapus.");
+
+}
+
+/* TOAST NOTIFICATION */
+
+let toastTimer;
+
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+
+}
+
+/* INITIALIZE */
+
+loadProjects();
+
+</script>
+
+</body>
+  </html>
+  
