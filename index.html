@@ -59,7 +59,7 @@ footer{text-align:center;padding:35px 10px 15px;color:#607087;font-size:10px;lin
 <h3 class="card-title">＋ Buat Video Baru</h3><p class="card-desc">Masukkan topik untuk memulai riset dan pembuatan naskah.</p>
 <form id="videoForm">
 <div class="field"><label for="topic">TOPIK VIDEO</label><textarea id="topic" maxlength="300" placeholder="Contoh: Bagaimana cara hujan terbentuk dan mengapa air bisa berada di awan?" required></textarea><div class="hint">Jelaskan topik dengan kalimat yang jelas (5–300 karakter).</div></div>
-<div class="field"><label>DURASI VIDEO</label><div class="options" id="durationOptions"><button type="button" class="option" data-value="1">1 Menit</button><button type="button" class="option active" data-value="2">2 Menit</button><button type="button" class="option" data-value="3">3 Menit</button></div></div>
+<div class="field"><label for="duration">DURASI VIDEO</label><select id="duration" name="duration" required><option value="1">1 Menit</option><option value="2" selected>2 Menit</option><option value="3">3 Menit</option></select><div class="hint">Pilih durasi target naskah video.</div></div>
 <div class="field"><label for="visualStyle">GAYA VISUAL</label><select id="visualStyle"><option value="auto">Otomatis sesuai topik</option><option value="motion">2D Motion Graphic</option><option value="hybrid" selected>Hybrid 2D + 3D</option><option value="infographic">Infographic</option><option value="cinematic">Cinematic Explainer</option></select></div>
 <div class="field"><label for="language">BAHASA NARASI</label><select id="language"><option value="id-ID">Indonesia</option></select></div>
 <div class="field"><label>VERIFIKASI KEAMANAN</label><div class="turnstile-wrap"><div id="turnstileWidget"></div></div><div class="hint" id="turnstileStatus">Selesaikan verifikasi jika diminta sebelum memulai riset.</div></div>
@@ -90,7 +90,6 @@ footer{text-align:center;padding:35px 10px 15px;color:#607087;font-size:10px;lin
 const WORKER_URL = "https://edu-motion-engine.sichroel.workers.dev";
 const TURNSTILE_SITE_KEY = "0x4AAAAAAGcl_HxscLP6bkM3";
 const STORAGE_KEY = "edu_motion_projects_v1";
-let selectedDuration = 2;
 let projects = [];
 let turnstileToken = "";
 let turnstileWidgetId = null;
@@ -150,21 +149,17 @@ function saveProjects() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(projects)); return true; }
   catch (error) { showToast("Penyimpanan penuh atau tidak tersedia."); return false; }
 }
-document.querySelectorAll(".option").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".option").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    selectedDuration = Number(button.dataset.value);
-  });
-});
-
 document.getElementById("videoForm").addEventListener("submit", async event => {
   event.preventDefault();
   const topic = document.getElementById("topic").value.trim();
   const style = document.getElementById("visualStyle").value;
   const language = document.getElementById("language").value;
+  const selectedDuration = Number(document.getElementById("duration").value);
   const btn = document.getElementById("createBtn");
 
+  if (![1, 2, 3].includes(selectedDuration)) {
+    showToast("Pilih durasi 1, 2, atau 3 menit."); return;
+  }
   if (topic.length < 5 || topic.length > 300) {
     showToast("Topik harus berisi 5–300 karakter."); return;
   }
