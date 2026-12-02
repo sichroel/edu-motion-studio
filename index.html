@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d16">
 <title>EDU MOTION STUDIO</title>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 <style>
 :root{--bg:#090d16;--panel:#111827;--panel2:#172235;--border:#263348;--text:#f1f5f9;--muted:#8b9bb2;--green:#20d69a;--blue:#5289ff;--red:#ff647c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
@@ -121,7 +120,19 @@ function onTurnstileLoad() {
     document.getElementById("turnstileStatus").textContent = "Turnstile gagal dimuat. Periksa Site Key dan domain widget.";
   }
 }
+// Daftarkan callback SEBELUM memuat skrip Turnstile agar tidak terjadi race condition.
 window.onTurnstileLoad = onTurnstileLoad;
+(function loadTurnstileScript() {
+  const script = document.createElement("script");
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad";
+  script.async = true;
+  script.defer = true;
+  script.onerror = () => {
+    const status = document.getElementById("turnstileStatus");
+    if (status) status.textContent = "Skrip verifikasi tidak dapat dimuat. Periksa koneksi internet atau pemblokir konten.";
+  };
+  document.head.appendChild(script);
+})();
 
 function loadProjects() {
   try {
@@ -256,7 +267,8 @@ function safeHttpUrl(value) {
   catch (e) { return ""; }
 }
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[char]));
+  const entities = {"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"};
+  return String(value ?? "").replace(/[&<>\"']/g, char => entities[char]);
 }
 function deleteProject(id) {
   if (!confirm("Apakah kamu yakin ingin menghapus proyek ini?")) return;
