@@ -1,0 +1,3088 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>EDU MOTION STUDIO</title>
+
+<style>
+:root{
+--bg:#090d16;
+--panel:#111a29;
+--border:#27364a;
+--text:#f1f5f9;
+--muted:#8b9bb2;
+--green:#20d69a;
+--blue:#5289ff;
+--red:#ff647c
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif
+}
+.app{max-width:1050px;margin:auto;padding:18px}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0 22px;
+border-bottom:1px solid var(--border)
+}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{
+width:43px;height:43px;border-radius:13px;
+display:grid;place-items:center;
+background:linear-gradient(135deg,#20d69a,#148dba);
+color:#06140f;font-weight:bold;font-size:22px
+}
+.brand h1{font-size:16px;margin:0}
+.brand small{font-size:10px;color:var(--muted)}
+.status{font-size:11px;color:var(--green)}
+.hero{padding:30px 0 20px}
+.hero h2{font-size:26px;margin:0 0 8px}
+.hero p{
+font-size:13px;color:var(--muted);line-height:1.6
+}
+.grid{
+display:grid;
+grid-template-columns:1.4fr 1fr;
+gap:16px
+}
+.card{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:15px;
+padding:19px;
+margin-bottom:16px
+}
+.card h3{font-size:15px;margin:0 0 8px}
+.desc{
+font-size:12px;
+color:var(--muted);
+line-height:1.6;
+margin-bottom:20px
+}
+label{
+display:block;
+font-size:11px;
+font-weight:bold;
+margin:17px 0 9px
+}
+input,textarea,select{
+width:100%;
+background:#0b1220;
+color:white;
+border:1px solid var(--border);
+border-radius:9px;
+padding:13px;
+font:inherit;
+outline:none
+}
+textarea{min-height:100px;resize:vertical}
+button{font:inherit;cursor:pointer}
+.primary{
+width:100%;
+padding:15px;
+border:0;
+border-radius:10px;
+background:linear-gradient(100deg,#20d69a,#19bfae);
+color:#06140f;
+font-weight:bold;
+margin-top:20px
+}
+.primary:disabled{opacity:.5;cursor:wait}
+.secondary{
+padding:11px;
+border:1px solid var(--border);
+border-radius:9px;
+background:#172235;
+color:white
+}
+.setting{
+display:flex;
+justify-content:space-between;
+padding:14px 0;
+border-bottom:1px solid var(--border);
+font-size:12px
+}
+.setting span:last-child{color:var(--green)}
+.progress{
+height:6px;
+background:#253247;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0
+}
+.progress div{
+height:100%;
+width:0;
+background:var(--green);
+transition:.3s
+}
+.log{
+background:#080f1c;
+border:1px solid var(--border);
+border-radius:10px;
+padding:13px;
+font-size:11px;
+color:#a9bad0;
+line-height:1.9;
+min-height:85px;
+white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+.result{display:none}
+.result.show{display:block}
+video{
+width:100%;
+max-height:650px;
+background:#05080d;
+border-radius:12px
+}
+.download{
+display:block;
+text-align:center;
+text-decoration:none;
+background:var(--green);
+color:#06140f;
+font-weight:bold;
+padding:14px;
+border-radius:10px;
+margin-top:13px
+}
+#scriptOutput{
+white-space:pre-wrap;
+font-size:13px;
+line-height:1.8;
+color:#dce6f2
+}
+.small{
+font-size:10px;
+color:var(--muted);
+line-height:1.6
+}
+footer{
+text-align:center;
+padding:25px;
+color:#607087;
+font-size:10px
+}
+@media(max-width:700px){
+.grid{grid-template-columns:1fr}
+.app{padding:13px}
+.card{padding:15px}
+.hero h2{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+ <div class="brand">
+  <div class="logo">E</div>
+  <div>
+   <h1>EDU MOTION</h1>
+   <small>VIDEO PRODUCTION STUDIO</small>
+  </div>
+ </div>
+ <div class="status" id="status">● STUDIO ONLINE</div>
+</header>
+
+<section class="hero">
+ <h2>Turn Ideas Into Stories.</h2>
+ <p>Studio produksi video edukasi otomatis. Dari satu ide menjadi sebuah video storytelling dengan motion graphics.</p>
+</section>
+
+<div class="grid">
+
+ <section class="card">
+  <h3>＋ Buat Video Baru</h3>
+  <p class="desc">Masukkan ide. Mesin produksi akan mengurus sisanya.</p>
+
+  <label>TOPIK VIDEO</label>
+  <textarea id="topic" maxlength="300"
+  placeholder="Kenapa kapal laut bisa mengapung meskipun beratnya berton-ton?"></textarea>
+
+  <label>DURASI</label>
+  <select id="duration">
+   <option value="1">1 Menit</option>
+   <option value="2" selected>2 Menit</option>
+   <option value="3">3 Menit</option>
+  </select>
+
+  <label>GAYA VISUAL</label>
+  <select id="style">
+   <option value="hybrid">Hybrid Motion Graphics</option>
+   <option value="minimal">Minimal Motion Graphics</option>
+   <option value="cinematic">Cinematic Explainer</option>
+  </select>
+
+  <label>KODE AKSES STUDIO</label>
+  <input id="accessCode" type="password"
+  autocomplete="off"
+  placeholder="Masukkan kode akses Worker">
+
+  <button class="primary" id="createBtn"
+  onclick="startProduction()">
+   ▶ MULAI PRODUKSI VIDEO
+  </button>
+
+  <p class="small">Proses AI dan rendering berjalan di browser. Jangan tutup halaman selama produksi.</p>
+ </section>
+
+ <section class="card">
+  <h3>Production Settings</h3>
+  <p class="desc">Standar produksi video vertikal.</p>
+
+  <div class="setting"><span>Resolution</span><span>1080 × 1920</span></div>
+  <div class="setting"><span>Aspect Ratio</span><span>9:16</span></div>
+  <div class="setting"><span>Frame Rate</span><span>30 FPS</span></div>
+  <div class="setting"><span>Audio</span><span>Gemini TTS</span></div>
+  <div class="setting"><span>Visual Engine</span><span>Hybrid Canvas</span></div>
+  <div class="setting"><span>Subtitle</span><span>Animated</span></div>
+  <div class="setting"><span>Rendering</span><span>Browser</span></div>
+  <div class="setting"><span>Storage</span><span>Temporary</span></div>
+ </section>
+
+</div>
+
+<section class="card">
+ <h3>Production Monitor</h3>
+ <p class="desc">Pantau tahapan produksi video.</p>
+
+ <div class="progress">
+  <div id="progressBar"></div>
+ </div>
+
+ <div class="log" id="log">Studio siap menerima ide baru.
+Menunggu perintah produksi...</div>
+</section>
+
+<section class="card result" id="result">
+ <h3>🎬 Video Production Result</h3>
+ <p class="desc" id="resultTitle"></p>
+
+ <video id="preview" controls playsinline></video>
+
+ <a id="download" class="download" download>
+  ⬇ DOWNLOAD VIDEO
+ </a>
+
+ <p class="small" id="formatInfo"></p>
+
+ <div style="margin-top:25px">
+  <h3>Naskah Narasi</h3>
+  <div id="scriptOutput"></div>
+ </div>
+</section>
+
+<footer>EDU MOTION STUDIO · PERSONAL CREATIVE ENGINE</footer>
+
+</div>
+
+<canvas id="renderCanvas"
+width="1080"
+height="1920"
+style="display:none"></canvas>
+
+
+<script>
+
+// ========================================
+// CONFIGURATION
+// ========================================
+
+const WORKER_URL =
+"https://edu-motion-engine.sichroel.workers.dev";
+
+const $ = id => document.getElementById(id);
+
+let currentURL = null;
+let busy = false;
+
+const WIDTH = 1080;
+const HEIGHT = 1920;
+const FPS = 30;
+
+
+// ========================================
+// DASHBOARD UTILITIES
+// ========================================
+
+function log(message){
+ const box = $("log");
+ box.textContent += "\n" + message;
+ box.scrollTop = box.scrollHeight;
+}
+
+function progress(value){
+ $("progressBar").style.width =
+ Math.max(0,Math.min(100,value)) + "%";
+}
+
+function setStatus(message){
+ $("status").textContent = "● " + message;
+}
+
+
+// ========================================
+// API CONNECTION
+// ========================================
+
+async function api(action,data={}){
+
+ let response;
+
+ try{
+  response = await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    action,
+    accessCode:$("accessCode").value.trim(),
+    ...data
+   })
+  });
+ }catch(error){
+  throw new Error(
+   "Tidak dapat terhubung ke Worker. Periksa internet atau URL Worker."
+  );
+ }
+
+ let result;
+
+ try{
+  result = await response.json();
+ }catch{
+  throw new Error("Respons Worker tidak valid.");
+ }
+
+ if(!response.ok || !result.success){
+  throw new Error(
+   result.detail ||
+   result.error ||
+   "Permintaan ke AI gagal."
+  );
+ }
+
+ return result;
+}
+
+
+// ========================================
+// AUDIO DECODER
+// ========================================
+
+function decodeBase64(base64){
+
+ if(!base64 || typeof base64 !== "string"){
+  throw new Error("Data audio kosong.");
+ }
+
+ const binary = atob(base64);
+ const bytes = new Uint8Array(binary.length);
+
+ for(let i=0;i<binary.length;i++){
+  bytes[i] = binary.charCodeAt(i);
+ }
+
+ return bytes.buffer;
+}
+
+
+async function decodeSpeech(speech){
+
+ const audioData = decodeBase64(speech.audio);
+
+ const AudioCtx =
+  window.AudioContext ||
+  window.webkitAudioContext;
+
+ if(!AudioCtx){
+  throw new Error(
+   "Browser tidak mendukung AudioContext."
+  );
+ }
+
+ const context = new AudioCtx();
+
+ try{
+  await context.resume();
+
+  const buffer = await context.decodeAudioData(
+   audioData.slice(0)
+  );
+
+  if(!buffer || !buffer.duration){
+   throw new Error("Audio tidak dapat dibaca.");
+  }
+
+  return buffer;
+
+ }finally{
+  await context.close();
+ }
+}
+
+
+// ========================================
+// VIDEO FORMAT
+// ========================================
+
+function chooseMime(){
+
+ if(!window.MediaRecorder){
+  throw new Error(
+   "MediaRecorder tidak didukung browser."
+  );
+ }
+
+ const types = [
+  "video/mp4",
+  "video/webm;codecs=vp9,opus",
+  "video/webm;codecs=vp8,opus",
+  "video/webm"
+ ];
+
+ for(const type of types){
+  try{
+   if(MediaRecorder.isTypeSupported(type)){
+    return type;
+   }
+  }catch{}
+ }
+
+ return "";
+}
+
+
+// ========================================
+// CANVAS UTILITIES
+// ========================================
+
+function clamp(value,min,max){
+ return Math.max(min,Math.min(max,value));
+}
+
+function ease(value){
+ const x = clamp(value,0,1);
+ return x*x*(3-2*x);
+}
+
+function wrapText(ctx,text,maxWidth){
+
+ const words = String(text || "").split(/\s+/);
+ const lines = [];
+ let line = "";
+
+ for(const word of words){
+
+  const test = line
+   ? line + " " + word
+   : word;
+
+  if(
+   ctx.measureText(test).width > maxWidth &&
+   line
+  ){
+   lines.push(line);
+   line = word;
+  }else{
+   line = test;
+  }
+ }
+
+ if(line) lines.push(line);
+
+ return lines;
+}
+
+
+function roundedRect(ctx,x,y,w,h,r){
+
+ ctx.beginPath();
+
+ if(typeof ctx.roundRect === "function"){
+  ctx.roundRect(x,y,w,h,r);
+  return;
+ }
+
+ ctx.moveTo(x+r,y);
+ ctx.lineTo(x+w-r,y);
+ ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ ctx.lineTo(x+w,y+h-r);
+ ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ ctx.lineTo(x+r,y+h);
+ ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+ ctx.lineTo(x,y+r);
+ ctx.quadraticCurveTo(x,y,x+r,y);
+ ctx.closePath();
+}
+
+
+function polygon(ctx,points){
+
+ ctx.beginPath();
+ ctx.moveTo(points[0][0],points[0][1]);
+
+ for(let i=1;i<points.length;i++){
+  ctx.lineTo(points[i][0],points[i][1]);
+ }
+
+ ctx.closePath();
+}
+
+
+function drawArrow(ctx,x1,y1,x2,y2,color,width=9){
+
+ const angle = Math.atan2(y2-y1,x2-x1);
+ const head = 23;
+
+ ctx.save();
+
+ ctx.strokeStyle = color;
+ ctx.fillStyle = color;
+ ctx.lineWidth = width;
+ ctx.lineCap = "round";
+
+ ctx.beginPath();
+ ctx.moveTo(x1,y1);
+ ctx.lineTo(x2,y2);
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.moveTo(x2,y2);
+
+ ctx.lineTo(
+  x2-head*Math.cos(angle-.5),
+  y2-head*Math.sin(angle-.5)
+ );
+
+ ctx.lineTo(
+  x2-head*Math.cos(angle+.5),
+  y2-head*Math.sin(angle+.5)
+ );
+
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.restore();
+}
+
+
+function drawLabel(ctx,text,x,y,color="#dce6f2"){
+
+ ctx.save();
+
+ ctx.font = "bold 24px Arial";
+ ctx.fillStyle = color;
+ ctx.textAlign = "center";
+
+ ctx.fillText(
+  String(text).slice(0,32).toUpperCase(),
+  x,
+  y
+ );
+
+ ctx.restore();
+}
+
+
+function drawLine(ctx,x1,y1,x2,y2,color,width=3){
+
+ ctx.save();
+ ctx.strokeStyle=color;
+ ctx.lineWidth=width;
+ ctx.beginPath();
+ ctx.moveTo(x1,y1);
+ ctx.lineTo(x2,y2);
+ ctx.stroke();
+ ctx.restore();
+}
+
+
+// ========================================
+// CINEMATIC BACKGROUND
+// ========================================
+
+function drawBackground(ctx,t,index,style){
+
+ const g = ctx.createLinearGradient(
+  0,0,WIDTH,HEIGHT
+ );
+
+ const palettes = [
+  ["#071321","#102b40"],
+  ["#10172a","#272344"],
+  ["#081b20","#153e3c"],
+  ["#171420","#352331"],
+  ["#0b1325","#17314b"]
+ ];
+
+ let palette = palettes[index % palettes.length];
+
+ if(style === "minimal"){
+  palette = ["#0a1420","#15273a"];
+ }
+
+ if(style === "cinematic"){
+  palette = ["#070b16","#251c32"];
+ }
+
+ g.addColorStop(0,palette[0]);
+ g.addColorStop(1,palette[1]);
+
+ ctx.fillStyle = g;
+ ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+
+ // Soft radial light
+
+ const glow = ctx.createRadialGradient(
+  540,
+  790,
+  30,
+  540,
+  790,
+  1050
+ );
+
+ glow.addColorStop(
+  0,
+  "rgba(76,165,205,.13)"
+ );
+
+ glow.addColorStop(
+  1,
+  "rgba(0,0,0,0)"
+ );
+
+ ctx.fillStyle = glow;
+ ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+
+ // Cinematic grid
+
+ if(style !== "minimal"){
+
+  ctx.save();
+
+  ctx.strokeStyle="rgba(160,190,220,.045)";
+  ctx.lineWidth=1;
+
+  for(let x=0;x<=WIDTH;x+=90){
+   ctx.beginPath();
+   ctx.moveTo(x,0);
+   ctx.lineTo(x,HEIGHT);
+   ctx.stroke();
+  }
+
+  for(let y=0;y<=HEIGHT;y+=110){
+   ctx.beginPath();
+   ctx.moveTo(0,y);
+   ctx.lineTo(WIDTH,y);
+   ctx.stroke();
+  }
+
+  ctx.restore();
+ }
+
+
+ // Floating light particles
+
+ for(let i=0;i<24;i++){
+
+  const x =
+   (i*163 + Math.sin(t*.22+i*2)*75 + WIDTH)
+   % WIDTH;
+
+  const y =
+   (i*241 + t*(9+i%4)*5 + HEIGHT)
+   % HEIGHT;
+
+  const radius = 2+(i%4);
+
+  ctx.beginPath();
+  ctx.arc(x,y,radius,0,Math.PI*2);
+
+  ctx.fillStyle =
+   "rgba(150,220,230,.13)";
+
+  ctx.fill();
+ }
+
+
+ // Vignette
+
+ const vignette = ctx.createRadialGradient(
+  540,850,420,
+  540,850,1200
+ );
+
+ vignette.addColorStop(0,"rgba(0,0,0,0)");
+ vignette.addColorStop(1,"rgba(0,0,0,.48)");
+
+ ctx.fillStyle=vignette;
+ ctx.fillRect(0,0,WIDTH,HEIGHT);
+}
+
+
+// ========================================
+// VISUAL CLASSIFICATION
+// ========================================
+
+function classifyScene(project,scene){
+
+ const local = [
+  scene.heading,
+  scene.caption,
+  scene.visual,
+  scene.keyword
+ ].join(" ").toLowerCase();
+
+ const title = String(
+  project.title || ""
+ ).toLowerCase();
+
+ const has = (regex) => regex.test(local);
+
+
+ if(has(/pesawat|airplane|aircraft|jendela pesawat|kabin pesawat|tekanan kabin/)){
+  return "plane";
+ }
+
+ if(has(/kapal|perahu|mengapung|daya apung|buoyancy|laut|samudra|ocean|ship/)){
+  return "ship";
+ }
+
+ if(has(/jantung|heart|peredaran darah|blood circulation/)){
+  return "heart";
+ }
+
+ if(has(/atom|elektron|electron|proton|neutron|molekul|molecule/)){
+  return "atom";
+ }
+
+ if(has(/planet|bumi|earth|orbit|tata surya|solar system/)){
+  return "earth";
+ }
+
+ if(has(/gunung api|vulkan|volcano|lava|magma/)){
+  return "volcano";
+ }
+
+ if(has(/tanaman|tumbuhan|daun|pohon|plant|photosynthesis|fotosintesis/)){
+  return "plant";
+ }
+
+ if(has(/lampu|bohlam|listrik|electricity|energi listrik|arus listrik/)){
+  return "bulb";
+ }
+
+ if(has(/roket|rocket|astronaut|astronot|ruang angkasa|galaksi|galaxy/)){
+  return "space";
+ }
+
+ // Topic fallback if individual scene is generic
+
+ if(!local || local.length < 12){
+
+  if(/pesawat|airplane|aircraft/.test(title)) return "plane";
+  if(/kapal|laut|mengapung|perahu/.test(title)) return "ship";
+  if(/jantung|darah/.test(title)) return "heart";
+  if(/atom|molekul|elektron/.test(title)) return "atom";
+  if(/bumi|planet|orbit/.test(title)) return "earth";
+  if(/gunung api|vulkan|lava/.test(title)) return "volcano";
+  if(/tanaman|tumbuhan|pohon/.test(title)) return "plant";
+  if(/listrik|lampu|bohlam/.test(title)) return "bulb";
+ }
+
+ return "infographic";
+}
+
+
+// ========================================
+// VISUAL 1: SHIP AND BUOYANCY
+// ========================================
+
+function drawShip(ctx,t,style){
+
+ const wave = Math.sin(t*1.7)*12;
+
+ // Sky
+
+ const sky=ctx.createLinearGradient(0,400,0,850);
+ sky.addColorStop(0,"rgba(66,139,180,.05)");
+ sky.addColorStop(1,"rgba(36,160,200,.12)");
+
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,400,WIDTH,490);
+
+
+ // Sun
+
+ ctx.beginPath();
+ ctx.arc(820,525,95,0,Math.PI*2);
+ ctx.fillStyle="rgba(255,215,140,.18)";
+ ctx.fill();
+
+ ctx.beginPath();
+ ctx.arc(820,525,62,0,Math.PI*2);
+ ctx.fillStyle="#eebd78";
+ ctx.fill();
+
+
+ // Water
+
+ const water=ctx.createLinearGradient(0,820,0,1180);
+ water.addColorStop(0,"#167c9c");
+ water.addColorStop(1,"#092d4d");
+
+ ctx.fillStyle=water;
+ ctx.fillRect(0,820,WIDTH,420);
+
+
+ // Animated waves
+
+ for(let i=0;i<9;i++){
+
+  ctx.beginPath();
+
+  const y=840+i*43;
+
+  for(let x=0;x<=WIDTH;x+=12){
+
+   const py =
+    y+
+    Math.sin(x*.009+t*1.5+i)*12+
+    Math.sin(x*.018-t*.8)*6;
+
+   if(x===0)ctx.moveTo(x,py);
+   else ctx.lineTo(x,py);
+  }
+
+  ctx.strokeStyle =
+   `rgba(108,226,238,${.18-i*.012})`;
+
+  ctx.lineWidth=3;
+  ctx.stroke();
+ }
+
+
+ // Ship body
+
+ ctx.save();
+ ctx.translate(0,wave);
+
+ ctx.shadowColor="rgba(0,0,0,.5)";
+ ctx.shadowBlur=35;
+ ctx.shadowOffsetY=20;
+
+ polygon(ctx,[
+  [245,735],
+  [850,735],
+  [745,950],
+  [350,950]
+ ]);
+
+ const hull=ctx.createLinearGradient(0,735,0,950);
+ hull.addColorStop(0,"#e2e9ec");
+ hull.addColorStop(.5,"#557d95");
+ hull.addColorStop(1,"#162f47");
+
+ ctx.fillStyle=hull;
+ ctx.fill();
+
+ ctx.shadowColor="transparent";
+
+ // Ship deck
+
+ ctx.fillStyle="#e4e9e8";
+ roundedRect(ctx,345,640,430,105,13);
+ ctx.fill();
+
+ ctx.fillStyle="#8aa6b6";
+ roundedRect(ctx,440,545,240,100,12);
+ ctx.fill();
+
+ ctx.fillStyle="#d7e0e1";
+ roundedRect(ctx,510,485,105,65,8);
+ ctx.fill();
+
+ // Windows
+
+ for(let i=0;i<7;i++){
+
+  ctx.fillStyle="#173e5a";
+  roundedRect(ctx,375+i*52,665,29,32,5);
+  ctx.fill();
+ }
+
+ ctx.restore();
+
+
+ // Forces
+
+ drawArrow(ctx,300,1040,300,875,"#40e8c0",10);
+ drawArrow(ctx,790,570,790,770,"#ffbd75",10);
+
+ drawLabel(ctx,"GAYA APUNG",300,1080,"#80f8d9");
+ drawLabel(ctx,"GAYA GRAVITASI",790,535,"#ffd19c");
+
+
+ // Waterline
+
+ drawLine(
+  ctx,
+  130,
+  820,
+  950,
+  820,
+  "rgba(160,240,250,.55)",
+  4
+ );
+}
+
+
+// ========================================
+// VISUAL 2: AIRPLANE WINDOW
+// ========================================
+
+function drawPlane(ctx,t){
+
+ // Outer cabin panel
+
+ ctx.save();
+
+ ctx.shadowColor="rgba(0,0,0,.55)";
+ ctx.shadowBlur=45;
+
+ roundedRect(ctx,160,345,760,820,105);
+
+ const outer=ctx.createLinearGradient(160,350,920,1150);
+ outer.addColorStop(0,"#536777");
+ outer.addColorStop(.25,"#182a3a");
+ outer.addColorStop(.7,"#344b5c");
+ outer.addColorStop(1,"#111e2d");
+
+ ctx.fillStyle=outer;
+ ctx.fill();
+
+ ctx.restore();
+
+
+ // Window frame
+
+ roundedRect(ctx,235,415,610,680,245);
+
+ const frame=ctx.createLinearGradient(235,415,845,1095);
+ frame.addColorStop(0,"#111a29");
+ frame.addColorStop(.5,"#758a96");
+ frame.addColorStop(1,"#263c4c");
+
+ ctx.fillStyle=frame;
+ ctx.fill();
+
+
+ // Outside sky
+
+ ctx.save();
+
+ roundedRect(ctx,285,460,510,585,205);
+ ctx.clip();
+
+ const sky=ctx.createLinearGradient(0,460,0,1045);
+ sky.addColorStop(0,"#17345d");
+ sky.addColorStop(.55,"#4a9bce");
+ sky.addColorStop(1,"#c7e6ec");
+
+ ctx.fillStyle=sky;
+ ctx.fillRect(280,455,520,600);
+
+
+ // Horizon
+
+ ctx.fillStyle="#d6e3d5";
+ ctx.fillRect(280,880,520,170);
+
+
+ // Earth curve
+
+ ctx.beginPath();
+ ctx.ellipse(
+  540,
+  1050,
+  370,
+  115,
+  0,
+  Math.PI,
+  Math.PI*2
+ );
+ ctx.fillStyle="#477d78";
+ ctx.fill();
+
+
+ // Clouds
+
+ for(let i=0;i<5;i++){
+
+  const x =
+   (i*175+t*23)%720+190;
+
+  const y=590+(i%3)*110;
+
+  ctx.fillStyle="rgba(255,255,255,.72)";
+
+  ctx.beginPath();
+  ctx.arc(x,y,39,0,Math.PI*2);
+  ctx.arc(x+39,y-17,48,0,Math.PI*2);
+  ctx.arc(x+78,y,34,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ ctx.restore();
+
+
+ // Internal window rim
+
+ ctx.strokeStyle="rgba(230,245,255,.45)";
+ ctx.lineWidth=10;
+
+ roundedRect(ctx,252,433,576,642,225);
+ ctx.stroke();
+
+
+ // Small drainage / ventilation hole
+
+ ctx.beginPath();
+ ctx.arc(540,1110,12,0,Math.PI*2);
+ ctx.fillStyle="#071422";
+ ctx.fill();
+
+ ctx.strokeStyle="#9cb0bb";
+ ctx.lineWidth=4;
+ ctx.stroke();
+
+
+ // Callout
+
+ drawLine(
+  ctx,
+  550,1110,
+  740,1240,
+  "#62e5d2",
+  4
+ );
+
+ drawLabel(
+  ctx,
+  "LUBANG KECIL",
+  770,
+  1280,
+  "#8bf5e2"
+ );
+}
+
+
+// ========================================
+// VISUAL 3: ATOM
+// ========================================
+
+function drawAtom(ctx,t){
+
+ const cx=540,cy=820;
+
+ ctx.save();
+ ctx.translate(cx,cy);
+
+ const colors=[
+  "#4ec6ff",
+  "#54e9bf",
+  "#b18aff"
+ ];
+
+ for(let i=0;i<3;i++){
+
+  ctx.save();
+
+  ctx.rotate(i*Math.PI/3);
+
+  ctx.strokeStyle=
+   "rgba(130,190,255,.68)";
+
+  ctx.lineWidth=6;
+
+  ctx.beginPath();
+  ctx.ellipse(
+   0,0,
+   300,
+   115,
+   0,
+   0,
+   Math.PI*2
+  );
+
+  ctx.stroke();
+
+
+  const angle=t*(.7+i*.15);
+
+  ctx.beginPath();
+
+  ctx.arc(
+   Math.cos(angle)*300,
+   Math.sin(angle)*115,
+   23,
+   0,
+   Math.PI*2
+  );
+
+  ctx.fillStyle=colors[i];
+  ctx.shadowColor=colors[i];
+  ctx.shadowBlur=28;
+  ctx.fill();
+
+  ctx.restore();
+ }
+
+
+ // Nucleus
+
+ ctx.shadowColor="#54d9ff";
+ ctx.shadowBlur=35;
+
+ for(let i=0;i<12;i++){
+
+  const a=i*2.399;
+
+  const radius=10+(i%3)*26;
+
+  ctx.beginPath();
+
+  ctx.arc(
+   Math.cos(a)*radius,
+   Math.sin(a)*radius,
+   25,
+   0,
+   Math.PI*2
+  );
+
+  ctx.fillStyle=
+   i%2?"#58d9ea":"#9e8fff";
+
+  ctx.fill();
+ }
+
+ ctx.restore();
+}
+
+
+// ========================================
+// VISUAL 4: EARTH
+// ========================================
+
+function drawEarth(ctx,t){
+
+ const cx=540,cy=830;
+ const r=285;
+
+ const ocean=ctx.createRadialGradient(
+  425,680,30,
+  540,830,350
+ );
+
+ ocean.addColorStop(0,"#60d4f0");
+ ocean.addColorStop(.55,"#176ba3");
+ ocean.addColorStop(1,"#071d46");
+
+ ctx.beginPath();
+ ctx.arc(cx,cy,r,0,Math.PI*2);
+ ctx.fillStyle=ocean;
+ ctx.shadowColor="rgba(50,180,255,.55)";
+ ctx.shadowBlur=65;
+ ctx.fill();
+
+
+ // Simplified continent shapes
+
+ ctx.save();
+
+ ctx.beginPath();
+ ctx.arc(cx,cy,r,0,Math.PI*2);
+ ctx.clip();
+
+ ctx.shadowBlur=0;
+
+ const offset=Math.sin(t*.35)*20;
+
+ const continents=[
+  [
+   [400,600],[470,550],[540,580],[530,660],
+   [475,700],[450,790],[385,760],[350,680]
+  ],
+  [
+   [570,760],[645,735],[705,790],[680,890],
+   [625,930],[590,870]
+  ],
+  [
+   [680,555],[760,590],[810,680],[770,750],
+   [705,700],[660,630]
+  ]
+ ];
+
+ ctx.fillStyle="#58ab83";
+
+ continents.forEach((shape,i)=>{
+
+  polygon(
+   ctx,
+   shape.map(([x,y])=>[
+    x+(i===0?offset:-offset),
+    y
+   ])
+  );
+
+  ctx.fill();
+ });
+
+
+ ctx.restore();
+
+
+ // Orbit lines
+
+ ctx.strokeStyle="rgba(120,226,255,.55)";
+ ctx.lineWidth=4;
+
+ ctx.beginPath();
+ ctx.ellipse(cx,cy,390,110,-.25,0,Math.PI*2);
+ ctx.stroke();
+
+
+ // Atmospheric ring
+
+ ctx.beginPath();
+ ctx.arc(cx,cy,r+14,0,Math.PI*2);
+ ctx.strokeStyle="rgba(94,220,255,.45)";
+ ctx.lineWidth=10;
+ ctx.stroke();
+}
+
+
+// ========================================
+// VISUAL 5: HEART
+// ========================================
+
+function drawHeart(ctx,t){
+
+ const scale=1+Math.sin(t*2)*.045;
+
+ ctx.save();
+ ctx.translate(540,810);
+ ctx.scale(scale,scale);
+
+ const gradient=ctx.createLinearGradient(
+  -160,-180,
+  170,220
+ );
+
+ gradient.addColorStop(0,"#ff7895");
+ gradient.addColorStop(.5,"#e83c65");
+ gradient.addColorStop(1,"#8c1e53");
+
+
+ ctx.beginPath();
+
+ ctx.moveTo(0,190);
+
+ ctx.bezierCurveTo(
+  -370,-25,-240,-250,-65,-190
+ );
+
+ ctx.bezierCurveTo(
+  -20,-170,-10,-120,0,-95
+ );
+
+ ctx.bezierCurveTo(
+  70,-265,320,-210,290,-30
+ );
+
+ ctx.bezierCurveTo(
+  280,65,155,150,0,190
+ );
+
+ ctx.closePath();
+
+ ctx.fillStyle=gradient;
+ ctx.shadowColor="#ff466f";
+ ctx.shadowBlur=55;
+ ctx.fill();
+
+
+ // Blood vessels
+
+ ctx.shadowBlur=0;
+ ctx.strokeStyle="#ffc3d2";
+ ctx.lineWidth=17;
+ ctx.lineCap="round";
+
+ ctx.beginPath();
+ ctx.moveTo(-20,-155);
+ ctx.lineTo(-32,-280);
+ ctx.lineTo(-100,-350);
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.moveTo(45,-140);
+ ctx.lineTo(75,-275);
+ ctx.lineTo(135,-325);
+ ctx.stroke();
+
+
+ ctx.restore();
+}
+
+
+// ========================================
+// VISUAL 6: PLANT
+// ========================================
+
+function drawPlant(ctx,t){
+
+ const sway=Math.sin(t*.8)*24;
+
+ ctx.save();
+ ctx.translate(540,1050);
+
+ // Stem
+
+ ctx.strokeStyle="#54d89b";
+ ctx.lineWidth=20;
+ ctx.lineCap="round";
+
+ ctx.beginPath();
+ ctx.moveTo(0,100);
+ ctx.quadraticCurveTo(sway,-100,0,-450);
+ ctx.stroke();
+
+
+ // Leaves
+
+ for(let i=0;i<6;i++){
+
+  const side=i%2===0?-1:1;
+  const y=-80-i*66;
+
+  ctx.save();
+
+  ctx.translate(0,y);
+  ctx.rotate(side*.5);
+
+  const leaf=ctx.createLinearGradient(
+   0,-45,
+   side*180,45
+  );
+
+  leaf.addColorStop(0,"#8ce5a6");
+  leaf.addColorStop(1,"#18865e");
+
+  ctx.beginPath();
+
+  ctx.moveTo(0,0);
+
+  ctx.bezierCurveTo(
+   side*65,-110,
+   side*230,-100,
+   side*215,0
+  );
+
+  ctx.bezierCurveTo(
+   side*130,85,
+   side*40,60,
+   0,0
+  );
+
+  ctx.fillStyle=leaf;
+  ctx.fill();
+
+  ctx.strokeStyle="rgba(220,255,225,.4)";
+  ctx.lineWidth=4;
+
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.lineTo(side*180,0);
+  ctx.stroke();
+
+  ctx.restore();
+ }
+
+
+ // Root
+
+ ctx.strokeStyle="#c9a477";
+ ctx.lineWidth=13;
+
+ for(let i=0;i<5;i++){
+
+  ctx.beginPath();
+  ctx.moveTo(0,85);
+  ctx.quadraticCurveTo(
+   (i-2)*60,
+   140,
+   (i-2)*100,
+   225
+  );
+  ctx.stroke();
+ }
+
+ ctx.restore();
+}
+
+
+// ========================================
+// VISUAL 7: LIGHT BULB
+// ========================================
+
+function drawBulb(ctx,t){
+
+ const glow=ctx.createRadialGradient(
+  540,780,30,
+  540,780,380
+ );
+
+ glow.addColorStop(
+  0,
+  "rgba(255,222,127,.30)"
+ );
+
+ glow.addColorStop(
+  1,
+  "rgba(255,222,127,0)"
+ );
+
+ ctx.fillStyle=glow;
+ ctx.fillRect(140,370,800,900);
+
+
+ // Rays
+
+ for(let i=0;i<12;i++){
+
+  const angle=i*Math.PI/6+t*.03;
+
+  drawLine(
+   ctx,
+   540+Math.cos(angle)*290,
+   800+Math.sin(angle)*290,
+   540+Math.cos(angle)*390,
+   800+Math.sin(angle)*390,
+   "rgba(255,211,111,.75)",
+   7
+  );
+ }
+
+
+ // Glass bulb
+
+ ctx.beginPath();
+
+ ctx.moveTo(540,510);
+
+ ctx.bezierCurveTo(
+  260,510,
+  240,830,
+  450,970
+ );
+
+ ctx.lineTo(630,970);
+
+ ctx.bezierCurveTo(
+  840,830,
+  820,510,
+  540,510
+ );
+
+ ctx.closePath();
+
+ const glass=ctx.createLinearGradient(
+  320,500,780,1000
+ );
+
+ glass.addColorStop(0,"#fff8c5");
+ glass.addColorStop(.5,"#ffd76b");
+ glass.addColorStop(1,"#cf782a");
+
+ ctx.fillStyle=glass;
+ ctx.shadowColor="#ffcf65";
+ ctx.shadowBlur=70;
+ ctx.fill();
+
+
+ // Filament
+
+ ctx.shadowBlur=0;
+ ctx.strokeStyle="#fff1b6";
+ ctx.lineWidth=15;
+
+ ctx.beginPath();
+ ctx.moveTo(470,875);
+ ctx.lineTo(470,750);
+ ctx.lineTo(540,850);
+ ctx.lineTo(610,750);
+ ctx.lineTo(610,875);
+ ctx.stroke();
+
+
+ // Base
+
+ ctx.fillStyle="#8495a4";
+
+ roundedRect(ctx,445,965,190,130,20);
+ ctx.fill();
+
+ for(let i=0;i<4;i++){
+  drawLine(
+   ctx,
+   450,
+   985+i*27,
+   630,
+   985+i*27,
+   "#304657",
+   8
+  );
+ }
+
+ ctx.fillStyle="#d9e2e8";
+ roundedRect(ctx,475,1090,130,35,15);
+ ctx.fill();
+}
+
+
+// ========================================
+// VISUAL 8: VOLCANO
+// ========================================
+
+function drawVolcano(ctx,t){
+
+ // Smoke
+
+ for(let i=0;i<7;i++){
+
+  const x=540+Math.sin(t*.4+i)*75;
+  const y=550-i*72;
+
+  const r=55+i*12;
+
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+
+  ctx.fillStyle=
+   `rgba(145,155,171,${.24-i*.023})`;
+
+  ctx.fill();
+ }
+
+
+ // Mountain
+
+ const mountain=ctx.createLinearGradient(
+  250,650,850,1200
+ );
+
+ mountain.addColorStop(0,"#79808e");
+ mountain.addColorStop(.5,"#55414c");
+ mountain.addColorStop(1,"#182333");
+
+ polygon(ctx,[
+  [150,1200],
+  [380,820],
+  [490,590],
+  [550,680],
+  [625,610],
+  [730,830],
+  [930,1200]
+ ]);
+
+ ctx.fillStyle=mountain;
+ ctx.fill();
+
+
+ // Lava
+
+ ctx.beginPath();
+ ctx.moveTo(500,680);
+ ctx.lineTo(545,735);
+ ctx.lineTo(600,680);
+ ctx.lineTo(625,820);
+ ctx.lineTo(570,930);
+ ctx.lineTo(520,860);
+ ctx.closePath();
+
+ const lava=ctx.createLinearGradient(
+  0,650,0,1000
+ );
+
+ lava.addColorStop(0,"#fff09a");
+ lava.addColorStop(.4,"#ff7c36");
+ lava.addColorStop(1,"#a92716");
+
+ ctx.fillStyle=lava;
+ ctx.shadowColor="#ff542e";
+ ctx.shadowBlur=35;
+ ctx.fill();
+}
+
+
+// ========================================
+// VISUAL 9: SPACE
+// ========================================
+
+function drawSpace(ctx,t){
+
+ // Stars
+
+ for(let i=0;i<70;i++){
+
+  const x=(i*137+31)%WIDTH;
+  const y=(i*251+19)%HEIGHT;
+
+  ctx.beginPath();
+
+  ctx.arc(
+   x,
+   y,
+   2+(i%3),
+   0,
+   Math.PI*2
+  );
+
+  ctx.fillStyle=
+   `rgba(220,240,255,${.25+.65*Math.abs(Math.sin(t+i))})`;
+
+  ctx.fill();
+ }
+
+
+ // Planet
+
+ const planet=ctx.createRadialGradient(
+  420,670,30,
+  540,850,350
+ );
+
+ planet.addColorStop(0,"#d1c1ff");
+ planet.addColorStop(.5,"#755bc9");
+ planet.addColorStop(1,"#251c5a");
+
+ ctx.beginPath();
+ ctx.arc(540,850,250,0,Math.PI*2);
+ ctx.fillStyle=planet;
+ ctx.fill();
+
+
+ // Orbit
+
+ ctx.beginPath();
+ ctx.ellipse(
+  540,850,
+  410,125,
+  -.25,0,Math.PI*2
+ );
+
+ ctx.strokeStyle="rgba(150,205,255,.8)";
+ ctx.lineWidth=6;
+ ctx.stroke();
+
+
+ // Moving satellite
+
+ const a=t*.5;
+
+ const sx=540+Math.cos(a)*410;
+ const sy=850+Math.sin(a)*125;
+
+ ctx.save();
+ ctx.translate(sx,sy);
+ ctx.rotate(a);
+
+ ctx.fillStyle="#d7e6eb";
+ roundedRect(ctx,-35,-28,70,56,8);
+ ctx.fill();
+
+ ctx.fillStyle="#5599e8";
+ ctx.fillRect(-100,-23,55,46);
+ ctx.fillRect(45,-23,55,46);
+
+ ctx.restore();
+}
+
+
+// ========================================
+// VISUAL 10: GENERATED INFOGRAPHIC
+// ========================================
+
+function drawInfographic(ctx,t,scene,index,style){
+
+ const accent=index%2===0?"#55dcca":"#71a5ff";
+
+ const heading=String(
+  scene.heading ||
+  scene.keyword ||
+  "Informasi Utama"
+ );
+
+ const keyword=String(
+  scene.keyword || scene.heading || "DATA"
+ ).slice(0,28).toUpperCase();
+
+
+ // Central glass panel
+
+ ctx.save();
+
+ ctx.shadowColor="rgba(0,0,0,.35)";
+ ctx.shadowBlur=40;
+
+ const panel=ctx.createLinearGradient(
+  180,450,900,1200
+ );
+
+ panel.addColorStop(0,"rgba(92,155,195,.22)");
+ panel.addColorStop(1,"rgba(20,39,66,.72)");
+
+ roundedRect(ctx,185,500,710,650,45);
+
+ ctx.fillStyle=panel;
+ ctx.fill();
+
+ ctx.strokeStyle="rgba(190,225,245,.22)";
+ ctx.lineWidth=3;
+ ctx.stroke();
+
+ ctx.restore();
+
+
+ // Animated central illustration
+
+ const cx=540;
+ const cy=825;
+
+ ctx.save();
+ ctx.translate(cx,cy);
+ ctx.rotate(Math.sin(t*.45)*.04);
+
+ // Central ring
+
+ ctx.strokeStyle=accent;
+ ctx.lineWidth=9;
+
+ ctx.beginPath();
+ ctx.arc(
+  0,0,
+  155+Math.sin(t*1.5)*8,
+  0,Math.PI*2
+ );
+ ctx.stroke();
+
+
+ // Main object
+
+ ctx.fillStyle="rgba(87,217,202,.18)";
+
+ roundedRect(
+  ctx,
+  -105,-105,
+  210,210,
+  35
+ );
+
+ ctx.fill();
+
+
+ ctx.strokeStyle=accent;
+ ctx.lineWidth=7;
+
+ roundedRect(
+  ctx,
+  -75,-75,
+  150,150,
+  26
+ );
+
+ ctx.stroke();
+
+
+ // Data bars
+
+ for(let i=0;i<5;i++){
+
+  const height=
+   65+i*30+Math.sin(t+i)*18;
+
+  roundedRect(
+   ctx,
+   -250+i*100,
+   250-height,
+   55,
+   height,
+   12
+  );
+
+  ctx.fillStyle=
+   i%2?"#5289ff":"#20d69a";
+
+  ctx.fill();
+ }
+
+
+ ctx.restore();
+
+
+ // Surrounding nodes
+
+ const nodes=[
+  [280,460],
+  [800,470],
+  [280,1170],
+  [800,1170]
+ ];
+
+ nodes.forEach((node,i)=>{
+
+  const [x,y]=node;
+
+  ctx.beginPath();
+  ctx.arc(x,y,16,0,Math.PI*2);
+  ctx.fillStyle=accent;
+  ctx.fill();
+
+  const lineX=i%2===0?360:720;
+
+  drawLine(
+   ctx,
+   x,y,
+   lineX,
+   i<2?600:1050,
+   "rgba(150,210,240,.38)",
+   4
+  );
+ });
+
+
+ // Keyword
+
+ ctx.font="bold 33px Arial";
+ ctx.textAlign="center";
+ ctx.fillStyle="#f1f7ff";
+
+ ctx.fillText(
+  keyword,
+  540,
+  1080
+ );
+
+
+ // Moving light
+
+ if(style!=="minimal"){
+
+  const position=(t*150)%500;
+
+  const gradient=ctx.createLinearGradient(
+   280+position,
+   0,
+   450+position,
+   0
+  );
+
+  gradient.addColorStop(0,"rgba(255,255,255,0)");
+  gradient.addColorStop(.5,"rgba(255,255,255,.15)");
+  gradient.addColorStop(1,"rgba(255,255,255,0)");
+
+  ctx.fillStyle=gradient;
+  ctx.fillRect(190,510,700,640);
+ }
+}
+
+
+// ========================================
+// SCENE VISUAL ROUTER
+// ========================================
+
+function drawSceneGraphic(
+ ctx,
+ project,
+ scene,
+ index,
+ t,
+ style
+){
+
+ const type=classifyScene(project,scene);
+
+ switch(type){
+
+  case "ship":
+   drawShip(ctx,t,style);
+   break;
+
+  case "plane":
+   drawPlane(ctx,t);
+   break;
+
+  case "atom":
+   drawAtom(ctx,t);
+   break;
+
+  case "earth":
+   drawEarth(ctx,t);
+   break;
+
+  case "heart":
+   drawHeart(ctx,t);
+   break;
+
+  case "plant":
+   drawPlant(ctx,t);
+   break;
+
+  case "bulb":
+   drawBulb(ctx,t);
+   break;
+
+  case "volcano":
+   drawVolcano(ctx,t);
+   break;
+
+  case "space":
+   drawSpace(ctx,t);
+   break;
+
+  default:
+   drawInfographic(ctx,t,scene,index,style);
+ }
+
+ return type;
+}
+
+
+// ========================================
+// SCENE TEXT AND COMPOSITION
+// ========================================
+
+function drawSceneTitle(ctx,scene){
+
+ const title=String(
+  scene.heading || "Penjelasan"
+ );
+
+ ctx.save();
+
+ // Accent line
+
+ ctx.fillStyle="#20d69a";
+ roundedRect(ctx,76,214,85,8,4);
+ ctx.fill();
+
+
+ // Title
+
+ ctx.fillStyle="#ffffff";
+
+ let fontSize=68;
+ ctx.font=`bold ${fontSize}px Arial`;
+
+ while(
+  fontSize>44 &&
+  wrapText(ctx,title,920).length>2
+ ){
+  fontSize-=3;
+  ctx.font=`bold ${fontSize}px Arial`;
+ }
+
+ const lines=wrapText(ctx,title,920);
+
+ lines.slice(0,2).forEach((line,i)=>{
+
+  ctx.shadowColor="rgba(0,0,0,.32)";
+  ctx.shadowBlur=12;
+
+  ctx.fillText(
+   line,
+   76,
+   330+i*(fontSize+20)
+  );
+ });
+
+ ctx.restore();
+}
+
+
+function drawSceneCaption(ctx,scene){
+
+ const caption=String(
+  scene.caption || ""
+ );
+
+ if(!caption.trim())return;
+
+ ctx.save();
+
+ // Caption background
+
+ ctx.fillStyle="rgba(4,13,26,.68)";
+
+ roundedRect(
+  ctx,
+  65,1350,
+  950,170,
+  22
+ );
+
+ ctx.fill();
+
+
+ // Accent bar
+
+ ctx.fillStyle="#20d69a";
+
+ roundedRect(
+  ctx,
+  85,1380,
+  7,105,
+  4
+ );
+
+ ctx.fill();
+
+
+ // Caption
+
+ ctx.font="bold 35px Arial";
+ ctx.fillStyle="#e9f3fa";
+
+ const lines=wrapText(
+  ctx,
+  caption,
+  850
+ );
+
+ lines.slice(0,3).forEach((line,i)=>{
+  ctx.fillText(
+   line,
+   120,
+   1415+i*48
+  );
+ });
+
+ ctx.restore();
+}
+
+
+// ========================================
+// CINEMATIC SCENE RENDERER
+// ========================================
+
+function drawSceneLayer(
+ ctx,
+ project,
+ scene,
+ index,
+ localTime,
+ style
+){
+
+ drawBackground(
+  ctx,
+  localTime,
+  index,
+  style
+ );
+
+ drawSceneTitle(
+  ctx,
+  scene
+ );
+
+ drawSceneGraphic(
+  ctx,
+  project,
+  scene,
+  index,
+  localTime,
+  style
+ );
+
+ drawSceneCaption(
+  ctx,
+  scene
+ );
+}
+
+
+// ========================================
+// NARRATION SUBTITLE TIMELINE
+// ========================================
+
+function buildSubtitleTimeline(
+ narration,
+ duration
+){
+
+ const sentences=String(narration || "")
+  .match(/[^.!?]+[.!?]*/g) || [];
+
+ const phrases=[];
+
+ for(const sentence of sentences){
+
+  const words=sentence.trim().split(/\s+/).filter(Boolean);
+
+  let group=[];
+
+  for(const word of words){
+
+   group.push(word);
+
+   const charCount=group.join(" ").length;
+
+   if(group.length>=6 || charCount>=39){
+
+    phrases.push(group.join(" "));
+    group=[];
+   }
+  }
+
+  if(group.length){
+   phrases.push(group.join(" "));
+  }
+ }
+
+ if(!phrases.length){
+  phrases.push(String(narration || ""));
+ }
+
+ const weights=phrases.map(phrase =>
+  Math.max(
+   1,
+   phrase.replace(/\s/g,"").length+
+   (phrase.match(/[,.;:!?]/g)||[]).length*3
+  )
+ );
+
+ const sum=weights.reduce((a,b)=>a+b,0);
+
+ let start=0;
+
+ return phrases.map((text,i)=>{
+
+  const length=duration*weights[i]/sum;
+
+  const item={
+   text,
+   start,
+   end:start+length
+  };
+
+  start+=length;
+
+  return item;
+ });
+
+}
+
+
+// ========================================
+// DRAW ANIMATED SUBTITLE
+// ========================================
+
+function drawSubtitle(
+ ctx,
+ subtitle,
+ elapsed
+){
+
+ if(!subtitle)return;
+
+ const local=elapsed-subtitle.start;
+
+ const duration=subtitle.end-subtitle.start;
+
+ const fadeIn=clamp(local/.16,0,1);
+ const fadeOut=clamp((duration-local)/.13,0,1);
+
+ const alpha=Math.min(fadeIn,fadeOut);
+
+ if(alpha<=0)return;
+
+ ctx.save();
+
+ ctx.globalAlpha=alpha;
+
+
+ // Glass subtitle panel
+
+ ctx.fillStyle="rgba(3,9,18,.82)";
+
+ roundedRect(
+  ctx,
+  60,1630,
+  960,165,
+  27
+ );
+
+ ctx.fill();
+
+
+ // Accent
+
+ ctx.fillStyle="#20d69a";
+
+ roundedRect(
+  ctx,
+  495,1645,
+  90,6,
+  3
+ );
+
+ ctx.fill();
+
+
+ // Text
+
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+
+ ctx.font="bold 39px Arial";
+ ctx.fillStyle="#ffffff";
+
+ const lines=wrapText(
+  ctx,
+  subtitle.text,
+  850
+ );
+
+ const visible=lines.slice(0,2);
+
+ visible.forEach((line,i)=>{
+
+  ctx.fillText(
+   line,
+   540,
+   1710+i*48
+  );
+
+ });
+
+ ctx.restore();
+}
+
+
+// ========================================
+// EDITING PROGRESS OVERLAY
+// ========================================
+
+function drawProgressOverlay(
+ ctx,
+ elapsed,
+ total
+){
+
+ const ratio=clamp(elapsed/total,0,1);
+
+ ctx.fillStyle="rgba(255,255,255,.16)";
+ ctx.fillRect(65,1880,950,5);
+
+ ctx.fillStyle="#20d69a";
+ ctx.fillRect(65,1880,950*ratio,5);
+
+ // No studio identity or chapter label.
+}
+
+
+// ========================================
+// FINAL SCENE COMPOSITOR
+// ========================================
+
+function drawScene(
+ ctx,
+ project,
+ scene,
+ index,
+ localTime,
+ elapsed,
+ total,
+ style,
+ previousScene,
+ previousIndex,
+ previousTime,
+ transition,
+ subtitle
+){
+
+ const fade=ease(transition);
+
+ if(previousScene && fade<1){
+
+  drawSceneLayer(
+   ctx,
+   project,
+   previousScene,
+   previousIndex,
+   previousTime,
+   style
+  );
+
+  ctx.save();
+  ctx.globalAlpha=fade;
+
+  drawSceneLayer(
+   ctx,
+   project,
+   scene,
+   index,
+   localTime,
+   style
+  );
+
+  ctx.restore();
+
+ }else{
+
+  drawSceneLayer(
+   ctx,
+   project,
+   scene,
+   index,
+   localTime,
+   style
+  );
+ }
+
+ drawSubtitle(
+  ctx,
+  subtitle,
+  elapsed
+ );
+
+ drawProgressOverlay(
+  ctx,
+  elapsed,
+  total
+ );
+}
+
+
+// ========================================
+// SCENE TIMELINE
+// ========================================
+
+function buildTimeline(scenes,duration){
+
+ if(!Array.isArray(scenes) || !scenes.length){
+  throw new Error("Storyboard kosong.");
+ }
+
+ const weights=scenes.map(scene=>{
+
+  const heading=String(scene.heading||"").length;
+  const caption=String(scene.caption||"").length;
+  const visual=String(scene.visual||"").length;
+
+  return Math.max(
+   30,
+   heading+
+   caption+
+   visual*.35
+  );
+ });
+
+ const sum=weights.reduce((a,b)=>a+b,0);
+
+ let start=0;
+
+ return weights.map((weight,i)=>{
+
+  const length=duration*weight/sum;
+
+  const item={
+   start,
+   end:start+length,
+   scene:scenes[i]
+  };
+
+  start+=length;
+
+  return item;
+ });
+}
+
+
+// ========================================
+// VIDEO RENDER ENGINE
+// ========================================
+
+async function renderVideo(
+ project,
+ audioBuffer,
+ style,
+ onProgress
+){
+
+ const canvas=$("renderCanvas");
+
+ const ctx=canvas.getContext(
+  "2d",
+  {alpha:false}
+ );
+
+ if(!ctx){
+  throw new Error("Canvas tidak tersedia.");
+ }
+
+ const duration=audioBuffer.duration;
+
+ if(!duration || !isFinite(duration)){
+  throw new Error("Durasi audio tidak valid.");
+ }
+
+ const AudioCtx=
+  window.AudioContext ||
+  window.webkitAudioContext;
+
+ const audioCtx=new AudioCtx();
+
+ let videoStream=null;
+ let destination=null;
+ let source=null;
+ let recorder=null;
+ let rafId=null;
+
+ try{
+
+  await audioCtx.resume();
+
+  destination=
+   audioCtx.createMediaStreamDestination();
+
+  source=audioCtx.createBufferSource();
+  source.buffer=audioBuffer;
+
+  source.connect(destination);
+
+
+  // Video stream
+
+  videoStream=canvas.captureStream(FPS);
+
+  const stream=new MediaStream([
+   ...videoStream.getVideoTracks(),
+   ...destination.stream.getAudioTracks()
+  ]);
+
+
+  // Media recorder
+
+  const mime=chooseMime();
+
+  const options={
+   videoBitsPerSecond:6500000,
+   audioBitsPerSecond:160000
+  };
+
+  if(mime){
+   options.mimeType=mime;
+  }
+
+  recorder=new MediaRecorder(
+   stream,
+   options
+  );
+
+
+  const chunks=[];
+
+  recorder.ondataavailable=event=>{
+   if(event.data && event.data.size){
+    chunks.push(event.data);
+   }
+  };
+
+
+  const timeline=buildTimeline(
+   project.scenes,
+   duration
+  );
+
+  const subtitles=buildSubtitleTimeline(
+   project.narration,
+   duration
+  );
+
+
+  let stopped=false;
+  let startedAt=0;
+  let lastProgress=0;
+
+
+  const stopRecorder=()=>{
+
+   if(
+    !stopped &&
+    recorder &&
+    recorder.state!=="inactive"
+   ){
+    stopped=true;
+    recorder.stop();
+   }
+  };
+
+
+  const completed=new Promise(
+   (resolve,reject)=>{
+
+    recorder.onerror=event=>{
+     reject(
+      event.error ||
+      new Error("Perekaman video gagal.")
+     );
+    };
+
+    recorder.onstop=()=>{
+
+     if(!chunks.length){
+      reject(
+       new Error("Video tidak menghasilkan data.")
+      );
+      return;
+     }
+
+     resolve(
+      new Blob(
+       chunks,
+       {
+        type:
+         recorder.mimeType ||
+         mime ||
+         "video/webm"
+       }
+      )
+     );
+    };
+   }
+  );
+
+
+  // First frame
+
+  drawScene(
+   ctx,
+   project,
+   timeline[0].scene,
+   0,
+   0,
+   0,
+   duration,
+   style,
+   null,
+   -1,
+   0,
+   1,
+   subtitles[0]
+  );
+
+
+  // Start recorder before audio.
+
+  recorder.start(1000);
+
+  const scheduledStart=audioCtx.currentTime+.12;
+
+
+  // Animation loop
+
+  function frame(){
+
+   if(stopped)return;
+
+   const elapsed=clamp(
+    audioCtx.currentTime-scheduledStart,
+    0,
+    duration
+   );
+
+
+   // Current scene
+
+   let currentIndex=timeline.findIndex(
+    item=>
+     elapsed>=item.start &&
+     elapsed<item.end
+   );
+
+   if(currentIndex<0){
+    currentIndex=timeline.length-1;
+   }
+
+   const current=timeline[currentIndex];
+
+   const localTime=Math.max(
+    0,
+    elapsed-current.start
+   );
+
+
+   // Previous scene for crossfade
+
+   const previous=
+    currentIndex>0
+     ? timeline[currentIndex-1]
+     : null;
+
+   const transition=clamp(
+    localTime/.65,
+    0,
+    1
+   );
+
+
+   // Subtitle
+
+   const subtitle=subtitles.find(
+    item=>
+     elapsed>=item.start &&
+     elapsed<item.end
+   ) || subtitles[subtitles.length-1];
+
+
+   const previousTime=previous
+    ? previous.end-previous.start
+    : 0;
+
+
+   drawScene(
+    ctx,
+    project,
+    current.scene,
+    currentIndex,
+    localTime,
+    elapsed,
+    duration,
+    style,
+    previous?.scene || null,
+    currentIndex-1,
+    previousTime,
+    transition,
+    subtitle
+   );
+
+
+   // Live rendering progress
+
+   const now=performance.now();
+
+   if(
+    now-lastProgress>350 &&
+    onProgress
+   ){
+
+    onProgress(
+     Math.round(elapsed/duration*100)
+    );
+
+    lastProgress=now;
+   }
+
+
+   if(elapsed<duration){
+    rafId=requestAnimationFrame(frame);
+   }
+  }
+
+
+  // Audio ending
+
+  source.onended=()=>{
+
+   // Final full frame
+
+   drawScene(
+    ctx,
+    project,
+    timeline[timeline.length-1].scene,
+    timeline.length-1,
+    timeline[timeline.length-1].end-
+      timeline[timeline.length-1].start,
+    duration,
+    duration,
+    style,
+    null,
+    -1,
+    0,
+    1,
+    subtitles[subtitles.length-1]
+   );
+
+   setTimeout(stopRecorder,350);
+  };
+
+
+  // Start audio
+
+  source.start(scheduledStart);
+
+  startedAt=scheduledStart;
+
+  rafId=requestAnimationFrame(frame);
+
+
+  const blob=await completed;
+
+  if(!blob || blob.size<1000){
+   throw new Error("Hasil video kosong.");
+  }
+
+  return blob;
+
+
+ }finally{
+
+  if(rafId!==null){
+   cancelAnimationFrame(rafId);
+  }
+
+  try{
+   if(source){
+    source.onended=null;
+
+    if(source.context.state!=="closed"){
+     try{source.stop()}catch{}
+    }
+
+    source.disconnect();
+   }
+  }catch{}
+
+  try{
+   if(recorder && recorder.state!=="inactive"){
+    recorder.stop();
+   }
+  }catch{}
+
+  if(videoStream){
+   videoStream.getTracks().forEach(track=>{
+    track.stop();
+   });
+  }
+
+  if(destination){
+   destination.stream.getTracks().forEach(track=>{
+    track.stop();
+   });
+  }
+
+  try{
+   await audioCtx.close();
+  }catch{}
+ }
+}
+
+
+// ========================================
+// MAIN PRODUCTION PIPELINE
+// ========================================
+
+async function startProduction(){
+
+ if(busy)return;
+
+ const topic=$("topic").value.trim();
+ const duration=Number($("duration").value);
+ const style=$("style").value;
+ const access=$("accessCode").value.trim();
+
+
+ if(topic.length<5){
+  alert("Masukkan topik minimal 5 karakter.");
+  return;
+ }
+
+ if(!access){
+  alert("Masukkan kode akses studio.");
+  return;
+ }
+
+ if(
+  !window.MediaRecorder ||
+  !HTMLCanvasElement.prototype.captureStream
+ ){
+  alert(
+   "Browser ini belum mendukung rendering video. Gunakan browser yang mendukung MediaRecorder dan Canvas Capture."
+  );
+  return;
+ }
+
+
+ const AudioCtx=
+  window.AudioContext ||
+  window.webkitAudioContext;
+
+ if(!AudioCtx){
+  alert(
+   "Browser tidak mendukung pemrosesan audio."
+  );
+  return;
+ }
+
+
+ busy=true;
+
+ $("createBtn").disabled=true;
+ setStatus("PRODUCING");
+
+ $("log").textContent="";
+ $("result").classList.remove("show");
+
+ progress(0);
+
+ let audioBuffer=null;
+
+
+ try{
+
+  // STEP 1
+
+  log("01 / Menghubungkan ke AI engine...");
+  progress(5);
+
+
+  // STEP 2
+
+  log("02 / Menulis naskah dan storyboard...");
+
+  const generated=await api(
+   "generate",
+   {
+    topic,
+    duration,
+    style
+   }
+  );
+
+  const project=generated.project;
+
+
+  if(
+   !project ||
+   !project.narration ||
+   !Array.isArray(project.scenes) ||
+   !project.scenes.length
+  ){
+   throw new Error(
+    "Naskah atau storyboard tidak lengkap."
+   );
+  }
+
+
+  log(
+   "03 / Naskah selesai: "+project.title
+  );
+
+  progress(25);
+
+
+  // STEP 3
+
+  log("04 / Menghasilkan suara narator Gemini...");
+
+  const speech=await api(
+   "tts",
+   {
+    narration:project.narration
+   }
+  );
+
+  if(!speech.audio){
+   throw new Error("Audio Gemini kosong.");
+  }
+
+  progress(50);
+
+
+  // STEP 4
+
+  log("05 / Memproses audio narasi...");
+
+  audioBuffer=await decodeSpeech(speech);
+
+  log(
+   "06 / Audio siap: "+
+   Math.round(audioBuffer.duration)+
+   " detik"
+  );
+
+  progress(60);
+
+
+  // STEP 5
+
+  log("07 / Menganalisis storyboard dan membuat visual...");
+
+  log(
+   "08 / Rendering hybrid motion graphics 1080 × 1920..."
+  );
+
+
+  const blob=await renderVideo(
+   project,
+   audioBuffer,
+   style,
+   ratio=>{
+    progress(60+ratio*.30);
+   }
+  );
+
+
+  if(!blob || blob.size<1000){
+   throw new Error("Hasil video kosong.");
+  }
+
+  progress(90);
+
+
+  // STEP 6
+
+  if(currentURL){
+   URL.revokeObjectURL(currentURL);
+   currentURL=null;
+  }
+
+  currentURL=URL.createObjectURL(blob);
+
+
+  const extension=
+   blob.type.toLowerCase().includes("mp4")
+    ?"mp4"
+    :"webm";
+
+
+  const safeName=
+   (project.title || "edu-motion-video")
+    .replace(/[^a-z0-9-_]/gi,"-")
+    .replace(/-+/g,"-")
+    .slice(0,80);
+
+
+  $("preview").src=currentURL;
+
+  $("download").href=currentURL;
+
+  $("download").download=
+   safeName+"."+extension;
+
+
+  $("resultTitle").textContent=
+   project.title+
+   " · "+
+   Math.round(audioBuffer.duration)+
+   " detik";
+
+
+  $("scriptOutput").textContent=
+   project.narration;
+
+
+  $("formatInfo").textContent=
+   "Format: "+blob.type+
+   " · Ukuran: "+
+   (blob.size/1024/1024).toFixed(2)+
+   " MB"+
+   " · Resolusi: 1080 × 1920"+
+   " · 30 FPS"+
+   " · Subtitle berbasis estimasi timing audio.";
+
+
+  $("result").classList.add("show");
+
+  progress(100);
+
+  log("09 / PRODUKSI SELESAI!");
+
+  log(
+   "Visual berhasil dirender berdasarkan storyboard."
+  );
+
+  log(
+   "Video siap dipreview dan diunduh."
+  );
+
+  setStatus("PRODUCTION COMPLETE");
+
+  $("result").scrollIntoView({
+   behavior:"smooth"
+  });
+
+
+ }catch(error){
+
+  console.error(
+   "Production error:",
+   error
+  );
+
+  log(
+   "ERROR: "+String(error.message||error)
+  );
+
+  setStatus("PRODUCTION FAILED");
+
+  alert(
+   "Produksi gagal:\n\n"+
+   String(error.message||error)
+  );
+
+ }finally{
+
+  audioBuffer=null;
+
+  busy=false;
+
+  $("createBtn").disabled=false;
+
+  if(
+   !$("status").textContent.includes("FAILED")
+  ){
+   setStatus("STUDIO ONLINE");
+  }
+ }
+}
+
+
+// ========================================
+// CLEANUP
+// ========================================
+
+window.addEventListener(
+ "beforeunload",
+ ()=>{
+
+  if(currentURL){
+   URL.revokeObjectURL(currentURL);
+  }
+
+ }
+);
+
+</script>
+</body>
+</html>
